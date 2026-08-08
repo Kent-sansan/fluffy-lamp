@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合同工作流管理器 - UI预览</title>
+<style>
+:root{
+  --primary:#2563eb; --primary-light:#eff6ff; --primary-border:#bfdbfe;
+  --ok:#10b981; --warn:#f59e0b; --danger:#ef4444; --gray:#9ca3af;
+  --text:#1f2937; --text2:#6b7280; --line:#e5e7eb; --bg:#f3f5f9;
+  --card:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;}
+button{font-family:inherit;}
+header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 20px;z-index:60;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.logo{font-size:17px;font-weight:700;color:var(--primary);margin-right:auto;letter-spacing:.5px;}
+.logo small{font-size:11px;color:var(--text2);font-weight:400;margin-left:10px;background:#fef3c7;color:#92400e;padding:2px 8px;border-radius:10px;}
+aside{position:fixed;top:56px;bottom:0;left:0;width:180px;background:var(--card);border-right:1px solid var(--line);padding:16px 10px;z-index:40;}
+.nav-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:8px;cursor:pointer;color:#4b5563;margin-bottom:4px;font-size:14px;}
+.nav-item:hover{background:#f3f4f6;}
+.nav-item.active{background:var(--primary-light);color:var(--primary);font-weight:600;}
+main{margin-left:180px;margin-top:56px;padding:24px 28px;}
+.page{display:none;}
+.page.active{display:block;}
+.pagetitle{font-size:19px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.pagetitle .sub{font-size:12px;color:var(--text2);font-weight:400;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+.card + .card{margin-top:16px;}
+.card h3{font-size:14px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.card h3 .right{margin-left:auto;font-weight:400;font-size:12px;color:var(--text2);}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap;}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor;}
+.b-wq{background:#f3f4f6;color:#6b7280;border:1px solid #e5e7eb;}
+.b-dq{background:#fef3c7;color:#b45309;border:1px solid #fde68a;}
+.b-yq{background:#d1fae5;color:#047857;border:1px solid #a7f3d0;}
+.b-zf{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;}
+.b-blue{background:var(--primary-light);color:var(--primary);border:1px solid var(--primary-border);}
+.btn{padding:7px 14px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer;font-size:13px;color:#374151;transition:all .15s;}
+.btn:hover{border-color:var(--primary);color:var(--primary);}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary);}
+.btn.primary:hover{background:#1d4ed8;}
+.btn.danger{color:var(--danger);border-color:#fecaca;background:#fff;}
+.btn.danger:hover{background:#fef2f2;border-color:var(--danger);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn:disabled:hover{border-color:#d1d5db;color:#374151;}
+.sel{padding:7px 10px;border-radius:8px;border:1px solid #d1d5db;background:#fff;font-size:13px;color:#374151;cursor:pointer;}
+.toolbar{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-bottom:14px;flex-wrap:wrap;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+.toolbar .spacer{margin-left:auto;}
+.toolbar .hint{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px;}
+.searchbox{position:relative;width:300px;max-width:100%;}
+.searchbox input{width:100%;height:36px;border:1px solid var(--line);border-radius:9px;padding:0 36px 0 12px;font-size:13px;background:#fff;}
+.searchbox input:focus{outline:2px solid var(--primary-border);}
+.searchbox span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text2);font-size:13px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:#f9fafb;color:var(--text2);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;}
+td{padding:11px 12px;border-bottom:1px solid #f1f3f5;vertical-align:middle;}
+tr.row-click{cursor:pointer;}
+tr.row-click:hover td{background:#f8fafc;}
+.link-name{color:var(--text);font-weight:600;cursor:pointer;}
+.link-name:hover{color:var(--primary);}
+.sub-gray{display:block;font-size:12px;color:var(--text2);font-weight:400;}
+.op-v{display:block;text-align:center;color:var(--primary);cursor:pointer;font-size:13px;padding:5px 8px;border-radius:7px;border:1px solid var(--primary-border);background:var(--primary-light);margin:3px 0;white-space:nowrap;}
+.op-v:hover{background:var(--primary);color:#fff;}
+.num{font-variant-numeric:tabular-nums;}
+.sign-wrap{position:relative;display:inline-block;}
+.sign-badge{cursor:pointer;}
+.sign-badge:hover{box-shadow:0 0 0 2px var(--primary-border);}
+.sign-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:80;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:5px;min-width:110px;display:none;}
+.sign-menu.show{display:block;}
+.sm-item{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:7px;cursor:pointer;font-size:13px;white-space:nowrap;}
+.sm-item:hover{background:var(--primary-light);color:var(--primary);}
+.sm-item .dot{width:8px;height:8px;border-radius:50%;}
+.anchor-nav{position:sticky;top:56px;z-index:50;background:var(--card);border-bottom:1px solid var(--line);padding:8px 4px;margin:0 -28px 16px;display:flex;gap:6px;overflow-x:auto;box-shadow:0 2px 6px rgba(0,0,0,.04);}
+.anchor-nav a{display:inline-block;padding:7px 16px;border-radius:8px;color:var(--text2);font-size:13px;cursor:pointer;white-space:nowrap;text-decoration:none;}
+.anchor-nav a:hover{background:var(--primary-light);color:var(--primary);}
+.anchor-nav a:first-child{margin-left:28px;}
+section.anchor-sec{scroll-margin-top:130px;}
+.sec-title{font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.sec-title::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--primary);}
+.sec-title .right{margin-left:auto;font-size:12px;color:var(--text2);font-weight:400;}
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 18px;}
+.field{margin-bottom:12px;}
+.field label{display:block;font-size:12px;color:var(--text2);margin-bottom:6px;}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:13px;font-family:inherit;background:#fff;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--primary-border);border-color:var(--primary);}
+.field input[readonly]{background:#f9fafb;color:#374151;border-style:dashed;}
+.jindu-block{grid-column:1 / -1;}
+.jindu-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.jindu-row input{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13px;}
+.jindu-row input:focus{outline:2px solid var(--primary-border);border-color:var(--primary);}
+.jindu-row .tag-input{flex:0 0 150px;}
+.sum-card{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.sum-card .big{font-size:22px;font-weight:700;color:var(--primary);font-variant-numeric:tabular-nums;}
+.sum-card .kv{font-size:13px;color:var(--text2);}
+.sum-card .kv b{display:block;font-size:14px;color:var(--text);margin-top:3px;font-weight:600;}
+.monthnav{display:flex;align-items:center;gap:10px;}
+.monthnav .mm{font-size:15px;font-weight:700;min-width:110px;text-align:center;}
+.mn-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--text2);}
+.mn-btn:hover{border-color:var(--primary);color:var(--primary);}
+.mstrip{display:flex;gap:6px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+.mstrip .mst-item{width:56px;text-align:center;padding:6px 0;border-radius:8px;font-size:12px;color:var(--text2);cursor:pointer;border:1px solid transparent;position:relative;}
+.mstrip .mst-item:hover{background:#f3f4f6;}
+.mstrip .mst-item.on{background:var(--primary);color:#fff;font-weight:600;}
+.mstrip .mst-item.has{color:var(--primary);font-weight:600;background:var(--primary-light);border-color:var(--primary-border);}
+.mstrip .mst-item.has.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+.mstrip .mst-item .dot2{position:absolute;top:3px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--ok);}
+.form-table th,.form-table td{padding:8px 10px;border:1px solid var(--line);}
+.form-table{border-collapse:collapse;margin-bottom:6px;}
+.form-table input[type=text],.form-table input[type=number]{width:100%;border:1px solid transparent;border-radius:6px;padding:6px 8px;font-size:13px;background:transparent;}
+.form-table input:hover{border-color:var(--line);background:#fff;}
+.form-table input:focus{outline:2px solid var(--primary-border);border-color:var(--primary);background:#fff;}
+.form-table input[readonly]{background:#f9fafb;}
+.form-table .total-row{background:var(--primary-light);font-weight:700;color:var(--primary);}
+.ico-del{color:var(--danger);cursor:pointer;padding:4px 8px;border-radius:6px;font-size:13px;white-space:nowrap;}
+.ico-del:hover{background:#fef2f2;}
+.fields2{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;}
+.calc-box{background:#f9fafb;border:1px solid var(--line);border-left:4px solid var(--primary);border-radius:8px;padding:12px 16px;font-size:13px;line-height:2;color:#374151;white-space:pre-line;}
+.mt16{margin-top:16px;}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.row .right{margin-left:auto;display:flex;gap:10px;align-items:center;}
+.divider{height:1px;background:var(--line);margin:14px 0;}
+.warn-banner{display:flex;align-items:center;gap:12px;background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:11px 16px;font-size:13px;margin-bottom:14px;}
+.warn-banner .btn{margin-left:auto;}
+.empty-panel{text-align:center;padding:56px 0;}
+.empty-panel .t{font-size:15px;font-weight:600;color:var(--text2);margin-bottom:8px;}
+.empty-panel .d{font-size:12px;color:var(--text2);margin-bottom:18px;}
+.sec-block{font-weight:700;font-size:13px;padding:10px 0 6px;display:flex;align-items:center;gap:8px;}
+.sec-block::before{content:'';width:4px;height:14px;border-radius:2px;background:var(--warn);}
+.sec-block .rt{margin-left:auto;font-weight:400;color:var(--primary);font-size:12px;}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:#111827;color:#fff;padding:11px 20px;border-radius:9px;font-size:13px;opacity:0;transition:all .25s;z-index:200;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2);max-width:70vw;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.modal-mask{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:100;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;}
+.modal-mask.show{display:flex;}
+.modal{background:#fff;border-radius:13px;width:430px;max-width:92vw;box-shadow:0 18px 50px rgba(0,0,0,.25);}
+.modal .m-head{padding:16px 20px 0;display:flex;align-items:center;}
+.modal .m-head h3{font-size:15px;}
+.modal .m-close{margin-left:auto;border:none;background:transparent;font-size:16px;cursor:pointer;color:var(--text2);}
+.modal .m-body{padding:16px 20px;}
+.modal .m-foot{padding:14px 20px 18px;display:flex;justify-content:flex-end;gap:10px;}
+.modal .m-tip{font-size:12px;color:var(--text2);margin-top:6px;}
+.demo-note{margin-top:20px;text-align:center;color:var(--text2);font-size:12px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:8px;padding:8px;}
+.attach-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13px;}
+.attach-item .fname{font-weight:600;}
+.attach-item .fsize{color:var(--text2);font-size:12px;margin-left:auto;}
+.autosave{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ok);font-weight:600;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">合同工作流管理器<small>UI 预览版</small></div>
+</header>
+
+<aside>
+  <div class="nav-item active" data-page="contracts" onclick="showPage('contracts')">合同列表</div>
+  <div class="nav-item" data-page="zj" onclick="showPage('zj')">资金计划</div>
+</aside>
+
+<main>
+
+<section class="page active" id="page-contracts">
+  <div class="pagetitle">合同列表 <span class="sub">共 4 份合同</span></div>
+  <div class="toolbar">
+    <div class="searchbox">
+      <input type="text" id="contract-search" placeholder="搜索合同名称 / 编号 / 班组 / 甲方..." oninput="searchContracts()">
+      <span>搜索</span>
+    </div>
+    <span class="spacer"></span>
+    <button class="btn primary" onclick="toast('演示版:新建合同功能未实现')">+ 新建合同</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36px"><input type="checkbox" onchange="checkAll(this)"></th>
+          <th>编号</th><th>合同名称</th><th>合同类型</th><th>甲方</th><th>合同总额</th><th>签章状态</th><th>最新形象进度</th><th style="width:110px">操作</th>
+        </tr>
+      </thead>
+      <tbody id="contract-tbody"></tbody>
+    </table>
+  </div>
+  <div class="demo-note">提示:点击任意行进入合同页面;点击签章状态徽章可在下拉中直接修改;资金计划在左侧菜单进入。</div>
+</section>
+
+<section class="page" id="page-detail">
+  <div class="pagetitle">
+    <button class="btn" onclick="showPage('contracts')">← 返回列表</button>
+    <span id="d-name">混凝土分包合同 · 于世波班组</span>
+    <div class="sign-wrap" id="d-sign-wrap">
+      <span class="badge b-dq sign-badge" id="d-sign"><span class="dot"></span>待签</span>
+    </div>
+    <span class="right" style="display:flex;gap:10px;margin-left:auto;">
+      <button class="btn" onclick="toast('演示版:附件上传未实现')">上传附件</button>
+    </span>
+  </div>
+  <div class="anchor-nav">
+    <a onclick="jump('sec-banzu')">班组信息</a>
+    <a onclick="jump('sec-ytd')">预提单</a>
+    <a onclick="jump('sec-fk')">付款申请单</a>
+    <a onclick="jump('sec-js')">结算单</a>
+    <a onclick="jump('sec-file')">附件</a>
+  </div>
+
+  <section class="anchor-sec" id="sec-banzu">
+    <div class="sec-title">班组基本信息 <span class="right">可编辑,预提单 / 资金计划 / 付款申请单 / 结算单 均引用此处信息</span></div>
+    <div class="card">
+      <div class="form-grid">
+        <div class="field"><label>合同类型</label><select id="bz-type" onchange="syncBanzu()"><option value="劳务合同">劳务合同</option><option value="专业分包合同">专业分包合同</option><option value="材料合同">材料合同</option></select></div>
+        <div class="field"><label>工程项目名称</label><input type="text" id="bz-project" oninput="syncBanzu()"></div>
+        <div class="field"><label>施工内容</label><input type="text" id="bz-content" oninput="syncBanzu()"></div>
+        <div class="field"><label>劳务班组名称(个人)</label><input type="text" id="bz-banzu" oninput="syncBanzu()"></div>
+        <div class="field"><label>分包单位联系人及电话</label><input type="text" id="bz-phone" oninput="syncBanzu()"></div>
+        <div class="field"><label>收款单位开户行</label><input type="text" id="bz-bank" oninput="syncBanzu()"></div>
+        <div class="field"><label>收款单位账户</label><input type="text" id="bz-account" oninput="syncBanzu()"></div>
+        <div class="field"><label>合同编号</label><input type="text" id="bz-contractno" oninput="syncBanzu()"></div>
+        <div class="field"><label>合同暂估金额(元)</label><input type="number" id="bz-amount" oninput="syncBanzu()"></div>
+        <div class="field"><label>按合同目前应支付付款比例(%)</label><input type="number" id="bz-rate" oninput="syncBanzu()"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="jindu-block">
+        <div class="row" style="margin-bottom:10px;">
+          <span class="hint2" style="font-size:13px;font-weight:600;color:var(--text);">现场形象进度</span>
+          <span class="hint2">合同列表页仅显示最新一条</span>
+          <span style="margin-left:auto;"><button class="btn" onclick="addJindu()">+ 添加形象进度</button></span>
+        </div>
+        <div id="jindu-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="anchor-sec" id="sec-ytd">
+    <div class="sec-title">预提单 <span class="right">施工进度过程预提结算单 · 按月编制</span></div>
+    <div class="card">
+      <div class="sum-card" id="sum-ytd"></div>
+    </div>
+  </section>
+
+  <section class="anchor-sec" id="sec-fk">
+    <div class="sec-title">付款申请单 <span class="right">分包工程进度款支付申请表 · 由资金计划生成,完全锁定</span></div>
+    <div class="card">
+      <div class="sum-card" id="sum-fk"></div>
+    </div>
+  </section>
+
+  <section class="anchor-sec" id="sec-js">
+    <div class="sec-title">结算单 <span class="right">暂无正式模板,暂以预提单版式示范</span></div>
+    <div class="card">
+      <div class="sum-card" id="sum-js"></div>
+    </div>
+  </section>
+
+  <section class="anchor-sec" id="sec-file">
+    <div class="sec-title">附件</div>
+    <div class="card">
+      <div class="attach-item"><span class="fname">混凝土分包合同.pdf</span><span class="fsize">1.2 MB · 合同原件</span><span class="op-v" style="margin:0;" onclick="toast('演示版:查看未实现')">查看</span></div>
+      <div class="attach-item"><span class="fname">合同内工作内容截图.png</span><span class="fsize">356 KB · 截图</span><span class="op-v" style="margin:0;" onclick="toast('演示版:查看未实现')">查看</span></div>
+      <div class="attach-item"><span class="fname">合同内付款条件截图.png</span><span class="fsize">412 KB · 截图</span><span class="op-v" style="margin:0;" onclick="toast('演示版:查看未实现')">查看</span></div>
+      <div class="mt16"><button class="btn" onclick="toast('演示版:附件上传未实现')">+ 上传附件 (支持 PDF / Word)</button></div>
+    </div>
+  </section>
+</section>
+
+<section class="page" id="page-ytd">
+  <div class="pagetitle">
+    <button class="btn" onclick="showPage('detail')">← 返回合同</button>
+    施工进度过程预提结算单
+    <span class="sub" id="ytd-contract">小郎庄祥瑞苑项目 · 混凝土分包班组</span>
+  </div>
+  <div class="mstrip" id="ytd-strip"></div>
+  <div class="toolbar">
+    <button class="btn primary" onclick="showPage('zj')">生成资金计划 →</button>
+    <div class="monthnav">
+      <button class="mn-btn" onclick="monthNav(-1)">◀</button>
+      <span class="mm" id="mm-label">2026年08月</span>
+      <button class="mn-btn" onclick="monthNav(1)">▶</button>
+    </div>
+    <span class="autosave">✓ 已自动保存</span>
+    <span class="spacer"></span>
+    <button class="btn" id="btn-copy-new" onclick="copyOrNewMonth()">复制上月</button>
+    <button class="btn" onclick="toast('演示版:导出Excel未实现')">导出Excel</button>
+  </div>
+
+  <div class="card" id="ytd-editor">
+    <div class="fields2" style="margin-bottom:6px;">
+      <div class="field"><label>工程名称(引用班组信息)</label><input type="text" id="ytd-project" readonly></div>
+      <div class="field"><label>承包单位(引用班组信息)</label><input type="text" id="ytd-content" readonly></div>
+      <div class="field"><label>劳务班组(个人)(引用班组信息)</label><input type="text" id="ytd-banzu" readonly></div>
+      <div class="field"><label>施工时间</label><input type="text" id="ytd-time"></div>
+    </div>
+
+    <div style="font-weight:700;font-size:13px;padding:8px 0;">一、施工范围内容</div>
+    <table class="form-table">
+      <thead><tr><th style="width:42px">序号</th><th>工 作 内 容</th><th style="width:90px">单位</th><th style="width:110px">工程量</th><th style="width:110px">综合单价</th><th style="width:130px">合价(元)</th><th>备注</th><th style="width:70px">操作</th></tr></thead>
+      <tbody id="ytd-rows"></tbody>
+    </table>
+    <div class="row" style="margin:6px 0 10px;">
+      <button class="btn" onclick="addYtdRow()">+ 添加行</button>
+      <span class="hint2">行数不限制,按实际施工内容填写</span>
+    </div>
+
+    <div style="font-weight:700;font-size:13px;padding:8px 0;">二、应 扣 项 目</div>
+    <table class="form-table">
+      <thead><tr><th style="width:42px">序号</th><th>项目</th><th style="width:160px">金额(元)</th></tr></thead>
+      <tbody id="kou-rows"></tbody>
+    </table>
+
+    <div style="font-weight:700;font-size:13px;padding:8px 0;">三、应结算金额</div>
+    <table class="form-table">
+      <tbody>
+        <tr><td style="width:260px;font-weight:600;">施工产值小计</td><td style="width:90px;">元</td><td class="num" style="text-align:right;font-weight:600;" id="ytd-chanzhi">¥ 0</td></tr>
+        <tr><td style="font-weight:600;">应扣小计</td><td>元</td><td class="num" style="text-align:right;font-weight:600;" id="ytd-kousum">¥ 0</td></tr>
+        <tr class="total-row"><td>合计</td><td>元</td><td class="num" style="text-align:right;font-size:15px;" id="ytd-total">¥ 0</td></tr>
+        <tr><td>本期实际结算价格(大写)</td><td colspan="2" id="ytd-upper" style="font-weight:600;">零元整</td></tr>
+        <tr><td>累计实际结算价格(大写)</td><td colspan="2" id="ytd-upper2" style="font-weight:600;">零元整</td></tr>
+      </tbody>
+    </table>
+    <div class="row mt16">
+      <span class="hint2">商务部:</span>
+      <span style="flex:1;border-bottom:1px solid var(--line);height:20px;max-width:300px;"></span>
+    </div>
+  </div>
+
+  <div class="card empty-panel" id="ytd-empty" style="display:none;">
+    <div class="t" id="ytd-empty-title">2026年06月 暂无预提单</div>
+    <div class="d" id="ytd-empty-desc">新建后将创建空白预提单,数据自动保存</div>
+    <button class="btn primary" id="ytd-empty-btn" onclick="copyOrNewMonth()">新建预提单</button>
+  </div>
+</section>
+
+<section class="page" id="page-zj">
+  <div class="pagetitle">
+    资金计划
+    <span class="sub">汇总表 · 按合同类型分组 · 按月编制</span>
+  </div>
+  <div class="mstrip" id="zj-strip"></div>
+  <div class="toolbar">
+    <div class="monthnav">
+      <button class="mn-btn" onclick="zjMonthNav(-1)">◀</button>
+      <span class="mm" id="zj-mm-label">2026年08月</span>
+      <button class="mn-btn" onclick="zjMonthNav(1)">▶</button>
+    </div>
+    <span class="autosave">✓ 已自动保存</span>
+    <span class="spacer"></span>
+    <button class="btn" onclick="toast('演示版:导出Excel未实现')">导出Excel</button>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:42px">序号</th><th>名称</th><th>累计履约金额</th><th>付款比例</th><th>按合同约定应付金额</th><th>扣除费用</th><th>应付金额</th><th>已付金额</th><th>未付金额</th><th style="width:120px">计划付款</th><th>备注</th><th style="width:100px">操作</th>
+        </tr>
+      </thead>
+      <tbody id="zj-body"></tbody>
+    </table>
+  </div>
+  <div class="demo-note">提示:「已付金额」「计划付款」留空,请手动填写;本月全部合同都填写完毕后,自动生成各合同的付款申请单(完全锁定)。「导出Excel」随时可用。</div>
+</section>
+
+<section class="page" id="page-fukuan">
+  <div class="pagetitle">
+    <button class="btn" onclick="showPage('detail')">← 返回合同</button>
+    分包工程进度款支付申请表
+    <span class="sub" id="fk-contract">小郎庄祥瑞苑项目 · 混凝土分包班组</span>
+    <span class="sub" id="fk-month">2026年08月</span>
+  </div>
+  <div class="toolbar">
+    <span class="badge b-yq"><span class="dot"></span>已生成(完全锁定)</span>
+    <span class="hint2" id="fk-times">本次申请为该合同第 4 次付款</span>
+    <span class="spacer"></span>
+    <button class="btn" onclick="toast('演示版:导出Excel未实现')">导出Excel</button>
+  </div>
+
+  <div class="warn-banner" id="fk-warn" style="display:none;">
+    该合同该月份的付款申请单尚未生成。请在资金计划中填写本月全部合同的「已付金额」与「计划付款」,填写完毕后自动生成(完全锁定)。
+    <button class="btn" onclick="showPage('zj')">前往资金计划 →</button>
+  </div>
+
+  <div class="card">
+    <div class="fields2">
+      <div class="field"><label>工程项目名称</label><input type="text" id="fk-project" readonly></div>
+      <div class="field"><label>施工内容</label><input type="text" id="fk-content" readonly></div>
+      <div class="field"><label>劳务班组名称(个人)</label><input type="text" id="fk-banzu" readonly></div>
+      <div class="field"><label>分包单位联系人及电话</label><input type="text" id="fk-phone" readonly></div>
+      <div class="field"><label>收款单位开户行</label><input type="text" id="fk-bank" readonly></div>
+      <div class="field"><label>收款单位账户</label><input type="text" id="fk-account" readonly></div>
+      <div class="field"><label>合同编号</label><input type="text" id="fk-contractno" readonly></div>
+      <div class="field"><label>合同暂估金额</label><input type="text" id="fk-amount" readonly></div>
+      <div class="field"><label>本次实际完成产值(锁定)</label><input type="text" id="fk-chanzhi" readonly></div>
+      <div class="field"><label>本次申请付款金额(锁定,取自资金计划)</label><input type="text" id="fk-shenqing" readonly style="color:var(--primary);font-weight:700;"></div>
+    </div>
+    <div class="field">
+      <label>工程形象进度及工程款计算方式(锁定)</label>
+      <input type="text" id="fk-jindu" readonly>
+    </div>
+    <div class="calc-box" id="fk-calc"></div>
+    <div class="divider"></div>
+    <div style="font-weight:700;font-size:13px;padding:8px 0;">工程形象进度明细(锁定,取自对应月份预提单)</div>
+    <table class="form-table" style="min-width:1000px;">
+      <thead>
+        <tr><th>施工区域、内容</th><th>单位</th><th>工程量</th><th>单价</th><th>金额</th><th>总金额</th><th id="fk-rate-head">30%付款金额</th><th>已付金额</th><th>扣款</th><th>本次应付金额</th></tr>
+      </thead>
+      <tbody id="fk-rows"></tbody>
+      <tfoot><tr class="total-row"><td style="text-align:right;">合计</td><td></td><td></td><td></td><td id="fk-total1" class="num"></td><td id="fk-total2" class="num"></td><td id="fk-total3" class="num"></td><td id="fk-total4" class="num"></td><td id="fk-total5" class="num"></td><td id="fk-total6" class="num"></td></tr></tfoot>
+    </table>
+    <div class="mt16" style="font-size:12px;color:var(--text2);background:#f9fafb;border:1px dashed var(--line);border-radius:8px;padding:10px 14px;">
+      审核意见栏(施工班组≥3人签名 / 安全主管 / 库房主管 / 会计主管 / 项目技术负责人 / 生产经理 / 成本主管 / 项目经理)不在界面显示,导出 Excel 时自动附带。
+    </div>
+  </div>
+</section>
+
+<section class="page" id="page-jiesuan">
+  <div class="pagetitle">
+    <button class="btn" onclick="showPage('detail')">← 返回合同</button>
+    施工进度过程结算单 <span class="sub">暂无正式模板,暂按预提单版式示范</span>
+    <span class="sub" id="js-contract">小郎庄祥瑞苑项目 · 混凝土分包班组</span>
+  </div>
+  <div class="toolbar">
+    <span class="badge b-blue"><span class="dot"></span>编制中</span>
+    <span class="spacer"></span>
+    <button class="btn" onclick="toast('演示版:导出Excel未实现')">导出Excel</button>
+    <button class="btn primary" onclick="toast('演示版:提交功能未实现')">提交</button>
+  </div>
+  <div class="card">
+    <div class="fields2" style="margin-bottom:6px;">
+      <div class="field"><label>工程名称(引用班组信息)</label><input type="text" id="js-project" readonly></div>
+      <div class="field"><label>承包单位(引用班组信息)</label><input type="text" id="js-content" readonly></div>
+      <div class="field"><label>劳务班组(个人)(引用班组信息)</label><input type="text" id="js-banzu" readonly></div>
+      <div class="field"><label>施工时间</label><input type="text" id="js-time"></div>
+    </div>
+    <div style="font-weight:700;font-size:13px;padding:8px 0;">一、施工范围内容(与预提单联动)</div>
+    <table class="form-table">
+      <thead><tr><th style="width:42px">序号</th><th>工 作 内 容</th><th style="width:90px">单位</th><th style="width:110px">工程量</th><th style="width:110px">综合单价</th><th style="width:130px">合价(元)</th><th>备注</th></tr></thead>
+      <tbody id="js-rows"></tbody>
+    </table>
+    <div style="font-weight:700;font-size:13px;padding:8px 0;">二、应 扣 项 目</div>
+    <table class="form-table">
+      <thead><tr><th style="width:42px">序号</th><th>项目</th><th style="width:160px">金额(元)</th></tr></thead>
+      <tbody id="js-kou"></tbody>
+    </table>
+    <div style="font-weight:700;font-size:13px;padding:8px 0;">三、应结算金额</div>
+    <table class="form-table">
+      <tbody>
+        <tr><td style="width:260px;font-weight:600;">施工产值小计</td><td style="width:90px;">元</td><td class="num" style="text-align:right;font-weight:600;" id="js-chanzhi">¥ 0</td></tr>
+        <tr><td style="font-weight:600;">应扣小计</td><td>元</td><td class="num" style="text-align:right;font-weight:600;" id="js-kousum">¥ 0</td></tr>
+        <tr class="total-row"><td>合计</td><td>元</td><td class="num" style="text-align:right;font-size:15px;" id="js-total">¥ 0</td></tr>
+        <tr><td>本期实际结算价格(大写)</td><td colspan="2" id="js-upper" style="font-weight:600;">零元整</td></tr>
+      </tbody>
+    </table>
+    <div class="card" style="background:var(--primary-light);border-color:var(--primary-border);margin-top:14px;">
+      <h3 style="color:var(--primary);">与已付对比(已付金额取自资金计划)</h3>
+      <div style="font-size:13px;line-height:2.2;">
+        <div>本期结算合计:<b class="num" id="js-c1">¥ 0</b></div>
+        <div>累计已付金额:<b class="num" id="js-c2">¥ 0</b></div>
+        <div style="font-weight:700;">应付余额:<b class="num" id="js-c3" style="color:var(--danger);font-size:16px;">¥ 0</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="demo-note" style="margin-top:28px;">当前为纯 UI 预览版:所有数据均为演示数据(取自模板示例),按钮仅有界面反馈,无实际业务功能。</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var SIGN_STATUS = {wq:['未签','b-wq'], dq:['待签','b-dq'], yq:['已签','b-yq'], zf:['作废','b-zf']};
+var MONTH_NAMES = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+var TYPE_ORDER = ['专业分包合同', '劳务合同', '材料合同'];
+var TYPE_SECTION = {'专业分包合同':'一、专业分包付款合计', '劳务合同':'二、劳务班组付款合计', '材料合同':'三、材料合同付款合计'};
+
+var CONTRACTS = [
+  {key:'hnt', name:'混凝土分包合同 · 于世波班组', type:'劳务合同', sign:'dq', total:500000, jindu:'第四次-24.12.8'},
+  {key:'mb', name:'模板分包合同 · 林晚星班组', type:'劳务合同', sign:'yq', total:420000, jindu:'第三次-24.10.15'},
+  {key:'zsq', name:'真石漆分包合同 · 陈知夏班组', type:'专业分包合同', sign:'yq', total:300000, jindu:'第二次-24.9.1'},
+  {key:'st', name:'商砼供应合同 · 郑东商砼站', type:'材料合同', sign:'wq', total:350000, jindu:'第一次-24.8.20'}
+];
+
+var BANZU = {
+  hnt: {project:'小郎庄祥瑞苑项目', content:'混凝土分包班组', banzu:'于世波', phone:'138 0013 8000', bank:'中国建设银行', account:'6217 **** **** 8888', contractno:'HT-2026-01', amount:500000, rate:30, type:'劳务合同',
+    jindu:[{t:'第一次-24.5.9', d:'这是混凝土班组的形象进度1'},{t:'第二次-24.6.8', d:'这是混凝土班组的形象进度2'},{t:'第三次-24.8.9', d:'这是混凝土班组的形象进度3'},{t:'第四次-24.12.8', d:'这是混凝土班组的形象进度4'}]},
+  mb: {project:'小郎庄祥瑞苑项目', content:'模板分包班组', banzu:'林晚星', phone:'139 0022 3344', bank:'中国农业银行', account:'6228 **** **** 6666', contractno:'HT-2026-02', amount:420000, rate:40, type:'劳务合同',
+    jindu:[{t:'第一次-24.5.9', d:'这是模板班组的形象进度1'},{t:'第二次-24.6.8', d:'这是模板班组的形象进度2'},{t:'第三次-24.10.15', d:'这是模板班组的形象进度3'}]},
+  zsq: {project:'小郎庄祥瑞苑项目', content:'真石漆分包班组', banzu:'陈知夏', phone:'137 0033 4455', bank:'中国银行', account:'6216 **** **** 8888', contractno:'HT-2026-03', amount:300000, rate:50, type:'专业分包合同',
+    jindu:[{t:'第一次-24.6.8', d:'这是真石漆班组的形象进度1'},{t:'第二次-24.9.1', d:'这是真石漆班组的形象进度2'}]},
+  st: {project:'小郎庄祥瑞苑项目', content:'商品混凝土供应', banzu:'郑东商砼站', phone:'136 0044 5566', bank:'交通银行', account:'6226 **** **** 3333', contractno:'HT-2026-04', amount:350000, rate:30, type:'材料合同',
+    jindu:[{t:'第一次-24.8.20', d:'商砼开始供应'}]}
+};
+
+function blankRows(){ return [
+  {name:'', unit:'', qty:0, price:0, note:''},
+  {name:'', unit:'', qty:0, price:0, note:''},
+  {name:'', unit:'', qty:0, price:0, note:''},
+  {name:'', unit:'', qty:0, price:0, note:''}
+]; }
+function blankKou(){ return [
+  {name:'罚款', amt:0},{name:'扣工', amt:0},{name:'安全帽', amt:0},
+  {name:'马甲', amt:0},{name:'保险', amt:0},{name:'电费', amt:0}
+]; }
+
+var YTD_MONTHS = {
+  'hnt|2026-07': {
+    rows:[
+      {name:'工作1', unit:'项', qty:11111, price:12, note:''},
+      {name:'混凝土浇筑', unit:'m³', qty:520, price:385, note:''},
+      {name:'内墙抹灰', unit:'m²', qty:3500, price:28, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''}
+    ],
+    kou:[{name:'罚款', amt:1000},{name:'扣工', amt:0},{name:'安全帽', amt:0},{name:'马甲', amt:0},{name:'保险', amt:500},{name:'电费', amt:0}]
+  },
+  'hnt|2026-08': {
+    rows:[
+      {name:'工作1', unit:'项', qty:11111, price:12, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''}
+    ],
+    kou:[{name:'罚款', amt:1000},{name:'扣工', amt:0},{name:'安全帽', amt:0},{name:'马甲', amt:0},{name:'保险', amt:500},{name:'电费', amt:0}]
+  },
+  'mb|2026-08': {
+    rows:[
+      {name:'模板支设', unit:'m²', qty:2000, price:45, note:''},
+      {name:'模板拆除', unit:'m²', qty:2000, price:15, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''}
+    ],
+    kou:[{name:'罚款', amt:500},{name:'扣工', amt:0},{name:'安全帽', amt:0},{name:'马甲', amt:0},{name:'保险', amt:0},{name:'电费', amt:0}]
+  },
+  'zsq|2026-08': {
+    rows:[
+      {name:'真石漆喷涂', unit:'m²', qty:8000, price:32, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''}
+    ],
+    kou:[{name:'罚款', amt:800},{name:'扣工', amt:0},{name:'安全帽', amt:0},{name:'马甲', amt:0},{name:'保险', amt:0},{name:'电费', amt:0}]
+  },
+  'st|2026-08': {
+    rows:[
+      {name:'商砼C30供应', unit:'m³', qty:800, price:420, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''},
+      {name:'', unit:'', qty:0, price:0, note:''}
+    ],
+    kou:blankKou()
+  }
+};
+
+var ZJ_MONTHS = {};
+var ZJPAID = {hnt:null, mb:null, zsq:null, st:null};
+var fukuanData = {};
+var currentMonth = 8;
+var curContract = 'hnt';
+
+function fmt(n){ return n.toLocaleString('zh-CN'); }
+function fmt2(n){ return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function monthKey(m){ return '2026-' + (m < 10 ? '0' + m : m); }
+function curKey(){ return monthKey(currentMonth); }
+function ck(contractKey){ return contractKey + '|' + curKey(); }
+
+function rmbUpper(n){
+  if(!(n > 0)) return '零元整';
+  var intPart = String(Math.floor(n));
+  var frac = Math.round((n - Math.floor(n)) * 100);
+  var jiao = Math.floor(frac / 10), fen = frac % 10;
+  var dn = '零壹贰叁肆伍陆柒捌玖';
+  var dw = ['','拾','佰','仟'];
+  var dwb = ['','万','亿','兆'];
+  var s = '', zf = false, len = intPart.length;
+  for(var i = 0; i < len; i++){
+    var d = parseInt(intPart[i]);
+    var pos = len - 1 - i;
+    var sec = Math.floor(pos / 4);
+    var unit = dw[pos % 4];
+    if(d === 0){
+      if(pos % 4 === 0 && pos > 0){
+        if(/[1-9]/.test(intPart.substr(0, i)) || /[1-9]/.test(intPart.substr(i + 1))){ s += dwb[sec]; zf = false; }
+        else { zf = true; }
+      } else { zf = true; }
+    } else {
+      if(zf){ s += '零'; zf = false; }
+      s += dn[d] + unit;
+      if(pos % 4 === 0 && pos > 0) s += dwb[sec];
+    }
+  }
+  if(s === '') s = '零';
+  s += '元';
+  if(jiao === 0 && fen === 0) s += '整';
+  else if(jiao === 0) s += '零' + dn[fen] + '分';
+  else if(fen === 0) s += dn[jiao] + '角';
+  else s += dn[jiao] + '角' + dn[fen] + '分';
+  return s;
+}
+
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+
+function showPage(id){
+  document.querySelectorAll('.nav-item').forEach(function(n){
+    n.classList.toggle('active', n.dataset.page === id);
+  });
+  document.querySelectorAll('.page').forEach(function(p){
+    p.classList.toggle('active', p.id === 'page-' + id);
+  });
+  window.scrollTo(0, 0);
+  if(id === 'detail') refreshDetail();
+  if(id === 'ytd') renderYtdPage();
+  if(id === 'zj') renderZjPage();
+  if(id === 'fukuan') renderFukuanPage();
+  if(id === 'jiesuan') renderJsPage();
+}
+
+function jump(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+function renderContracts(){
+  var tb = document.getElementById('contract-tbody');
+  tb.innerHTML = '';
+  CONTRACTS.forEach(function(c, i){
+    var tr = document.createElement('tr');
+    tr.className = 'row-click';
+    tr.onclick = function(){ goDetail(i); };
+    tr.innerHTML =
+      '<td><input type="checkbox" class="row-check" onclick="event.stopPropagation()"></td>' +
+      '<td>' + BANZU[c.key].contractno + '</td>' +
+      '<td><span class="link-name">' + c.name + '</span></td>' +
+      '<td><span class="badge b-blue"><span class="dot"></span>' + c.type + '</span></td>' +
+      '<td>小郎庄祥瑞苑项目部</td><td class="num">¥ ' + fmt(c.total) + '</td>' +
+      '<td><div class="sign-wrap"><span class="badge ' + SIGN_STATUS[c.sign][1] + ' sign-badge"><span class="dot"></span>' + SIGN_STATUS[c.sign][0] + '</span></div></td>' +
+      '<td><span class="hint2">' + c.jindu + '</span></td>' +
+      '<td>' +
+        '<span class="op-v" onclick="event.stopPropagation();goDoc(\'ytd\',\'' + c.key + '\')">预提单</span>' +
+        '<span class="op-v" onclick="event.stopPropagation();goDoc(\'fukuan\',\'' + c.key + '\')">付款申请单</span>' +
+        '<span class="op-v" onclick="event.stopPropagation();goDoc(\'jiesuan\',\'' + c.key + '\')">结算单</span>' +
+      '</td>';
+    tb.appendChild(tr);
+  });
+  initSignMenus();
+}
+
+function checkAll(cb){
+  document.querySelectorAll('.row-check').forEach(function(c){ c.checked = cb.checked; });
+}
+
+function searchContracts(){
+  var kw = document.getElementById('contract-search').value.trim().toLowerCase();
+  document.querySelectorAll('#contract-tbody tr').forEach(function(tr){
+    tr.style.display = tr.textContent.toLowerCase().indexOf(kw) >= 0 ? '' : 'none';
+  });
+}
+
+function goDetail(idx){
+  var c = CONTRACTS[idx];
+  curContract = c.key;
+  document.getElementById('d-name').textContent = c.name;
+  var badge = document.getElementById('d-sign');
+  badge.className = 'badge ' + SIGN_STATUS[c.sign][1] + ' sign-badge';
+  badge.innerHTML = '<span class="dot"></span>' + SIGN_STATUS[c.sign][0];
+  renderBanzu();
+  showPage('detail');
+}
+
+function goDoc(type, key){
+  curContract = key;
+  var c = CONTRACTS.find(function(x){ return x.key === key; });
+  document.getElementById({ytd:'ytd', fukuan:'fk', jiesuan:'js'}[type] + '-contract').textContent = BANZU[key].project + ' · ' + BANZU[key].content;
+  showPage(type);
+}
+
+function openSignMenu(menu, currentKey, onSelect){
+  document.querySelectorAll('.sign-menu.show').forEach(function(m){ if(m !== menu) m.classList.remove('show'); });
+  menu.classList.toggle('show');
+  menu.innerHTML = '';
+  var colors = {wq:'#9ca3af', dq:'#f59e0b', yq:'#10b981', zf:'#ef4444'};
+  Object.keys(SIGN_STATUS).forEach(function(k){
+    var item = document.createElement('div');
+    item.className = 'sm-item';
+    item.innerHTML = '<span class="dot" style="background:' + colors[k] + '"></span>' + SIGN_STATUS[k][0] + (k === currentKey ? '  ✓' : '');
+    item.onclick = function(e){
+      e.stopPropagation();
+      onSelect(k);
+      menu.classList.remove('show');
+    };
+    menu.appendChild(item);
+  });
+}
+
+document.addEventListener('click', function(e){
+  document.querySelectorAll('.sign-menu.show').forEach(function(m){
+    if(!m.parentElement.contains(e.target)) m.classList.remove('show');
+  });
+});
+
+function initSignMenus(){
+  document.querySelectorAll('.sign-wrap').forEach(function(w){
+    if(w.dataset.inited) return;
+    w.dataset.inited = '1';
+    var badge = w.querySelector('.sign-badge');
+    var menu = document.createElement('div');
+    menu.className = 'sign-menu';
+    w.appendChild(menu);
+    badge.onclick = function(e){
+      e.stopPropagation();
+      var key = 'dq';
+      Object.keys(SIGN_STATUS).forEach(function(k){
+        if(badge.textContent.indexOf(SIGN_STATUS[k][0]) >= 0) key = k;
+      });
+      openSignMenu(menu, key, function(nk){
+        badge.className = 'badge ' + SIGN_STATUS[nk][1] + ' sign-badge';
+        badge.innerHTML = '<span class="dot"></span>' + SIGN_STATUS[nk][0];
+        var c = CONTRACTS.find(function(x){ return x.key === curContract; });
+        if(c) c.sign = nk;
+        toast('签章状态已改为「' + SIGN_STATUS[nk][0] + '」');
+      });
+    };
+  });
+}
+
+function renderBanzu(){
+  var b = BANZU[curContract];
+  document.getElementById('bz-type').value = b.type;
+  document.getElementById('bz-project').value = b.project;
+  document.getElementById('bz-content').value = b.content;
+  document.getElementById('bz-banzu').value = b.banzu;
+  document.getElementById('bz-phone').value = b.phone;
+  document.getElementById('bz-bank').value = b.bank;
+  document.getElementById('bz-account').value = b.account;
+  document.getElementById('bz-contractno').value = b.contractno;
+  document.getElementById('bz-amount').value = b.amount;
+  document.getElementById('bz-rate').value = b.rate;
+  renderJindu();
+}
+
+function renderJindu(){
+  var box = document.getElementById('jindu-list');
+  box.innerHTML = '';
+  BANZU[curContract].jindu.forEach(function(j, i){
+    var row = document.createElement('div');
+    row.className = 'jindu-row';
+    row.innerHTML =
+      '<span class="hint2" style="flex:0 0 46px;">记录' + (i + 1) + '</span>' +
+      '<input type="text" class="jd-t" value="' + j.t + '" placeholder="如:第一次-24.5.9" style="flex:0 0 170px;">' +
+      '<input type="text" class="jd-d" value="' + j.d + '" placeholder="形象进度描述">' +
+      '<span class="ico-del" onclick="delJindu(this)">删除</span>';
+    box.appendChild(row);
+  });
+}
+
+function addJindu(){
+  BANZU[curContract].jindu.push({t:'', d:''});
+  renderJindu();
+}
+
+function delJindu(btn){
+  var row = btn.closest('.jindu-row');
+  var idx = Array.prototype.indexOf.call(row.parentElement.children, row);
+  BANZU[curContract].jindu.splice(idx, 1);
+  renderJindu();
+}
+
+function syncBanzu(){
+  var b = BANZU[curContract];
+  b.type = document.getElementById('bz-type').value;
+  b.project = document.getElementById('bz-project').value;
+  b.content = document.getElementById('bz-content').value;
+  b.banzu = document.getElementById('bz-banzu').value;
+  b.phone = document.getElementById('bz-phone').value;
+  b.bank = document.getElementById('bz-bank').value;
+  b.account = document.getElementById('bz-account').value;
+  b.contractno = document.getElementById('bz-contractno').value;
+  b.amount = parseFloat(document.getElementById('bz-amount').value) || 0;
+  b.rate = parseFloat(document.getElementById('bz-rate').value) || 0;
+  b.jindu = [];
+  document.querySelectorAll('#jindu-list .jindu-row').forEach(function(row){
+    b.jindu.push({t: row.querySelector('.jd-t').value, d: row.querySelector('.jd-d').value});
+  });
+  var c = CONTRACTS.find(function(x){ return x.key === curContract; });
+  if(c){
+    c.type = b.type;
+    c.jindu = b.jindu.length ? b.jindu[b.jindu.length - 1].t : '—';
+  }
+  syncDocInfo();
+}
+
+function syncDocInfo(){
+  var b = BANZU[curContract];
+  document.getElementById('ytd-project').value = b.project;
+  document.getElementById('ytd-content').value = b.content;
+  document.getElementById('ytd-banzu').value = b.banzu;
+  document.getElementById('js-project').value = b.project;
+  document.getElementById('js-content').value = b.content;
+  document.getElementById('js-banzu').value = b.banzu;
+  document.getElementById('fk-project').value = b.project;
+  document.getElementById('fk-content').value = b.content;
+  document.getElementById('fk-banzu').value = b.banzu;
+  document.getElementById('fk-phone').value = b.phone;
+  document.getElementById('fk-bank').value = b.bank;
+  document.getElementById('fk-account').value = b.account;
+  document.getElementById('fk-contractno').value = b.contractno;
+  document.getElementById('fk-amount').value = b.amount ? '¥ ' + fmt(b.amount) : '';
+  document.getElementById('fk-rate-head').textContent = b.rate + '%付款金额';
+}
+
+function renderStrip(elId, filledFn){
+  var box = document.getElementById(elId);
+  box.innerHTML = '';
+  for(var m = 1; m <= 12; m++){
+    var k = monthKey(m);
+    var item = document.createElement('div');
+    item.className = 'mst-item' + (m === currentMonth ? ' on' : '') + (filledFn(k) ? ' has' : '');
+    item.textContent = m + '月';
+    if(filledFn(k)) item.innerHTML += '<span class="dot2"></span>';
+    item.onclick = function(mm){ return function(){ currentMonth = mm; renderYtdPage(); if(elId === 'zj-strip') renderZjPage(); }; }(m);
+    box.appendChild(item);
+  }
+}
+
+function renderYtdPage(){
+  var b = BANZU[curContract];
+  document.getElementById('ytd-contract').textContent = b.project + ' · ' + b.content;
+  document.getElementById('mm-label').textContent = '2026年' + MONTH_NAMES[currentMonth - 1];
+  document.getElementById('ytd-time').value = '2026年' + MONTH_NAMES[currentMonth - 1];
+  renderStrip('ytd-strip', function(k){ return !!YTD_MONTHS[curContract + '|' + k]; });
+  var data = YTD_MONTHS[ck(curContract)];
+  var has = !!data;
+  document.getElementById('ytd-editor').style.display = has ? '' : 'none';
+  document.getElementById('ytd-empty').style.display = has ? 'none' : '';
+  if(!has){
+    document.getElementById('ytd-empty-title').textContent = '2026年' + MONTH_NAMES[currentMonth - 1] + ' 暂无预提单';
+    var prev = prevKey(curContract);
+    var btn = document.getElementById('ytd-empty-btn');
+    var btn2 = document.getElementById('btn-copy-new');
+    if(prev){
+      btn.textContent = '复制上月数据新建';
+      btn2.textContent = '复制上月';
+    } else {
+      btn.textContent = '新建预提单';
+      btn2.textContent = '新建';
+    }
+    return;
+  }
+  renderYtdRows(data);
+  ytdCalc();
+  syncDocInfo();
+  document.getElementById('btn-copy-new').textContent = prevKey(curContract) ? '复制上月' : '新建';
+}
+
+function prevKey(contractKey){
+  for(var i = currentMonth - 1; i >= 1; i--){
+    var k = monthKey(i);
+    if(YTD_MONTHS[contractKey + '|' + k]) return k;
+  }
+  return null;
+}
+
+function copyOrNewMonth(){
+  var key = ck(curContract);
+  if(YTD_MONTHS[key]){ toast('该月份已有预提单'); return; }
+  var prev = prevKey(curContract);
+  YTD_MONTHS[key] = {
+    rows: prev ? JSON.parse(JSON.stringify(YTD_MONTHS[curContract + '|' + prev].rows)) : blankRows(),
+    kou: prev ? JSON.parse(JSON.stringify(YTD_MONTHS[curContract + '|' + prev].kou)) : blankKou()
+  };
+  renderYtdPage();
+  toast(prev ? '已复制 ' + prev.replace('2026-', '') + ' 月数据(自动保存)' : '已新建空白预提单(自动保存)');
+}
+
+function renderYtdRows(data){
+  var tb = document.getElementById('ytd-rows');
+  tb.innerHTML = '';
+  data.rows.forEach(function(r, i){
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="num">' + (i + 1) + '</td>' +
+      '<td><input type="text" class="y-name" value="' + r.name + '"></td>' +
+      '<td><input type="text" class="y-unit" value="' + r.unit + '"></td>' +
+      '<td><input type="number" class="y-qty" value="' + r.qty + '" oninput="ytdCalc()"></td>' +
+      '<td><input type="number" class="y-price" value="' + r.price + '" oninput="ytdCalc()"></td>' +
+      '<td class="y-he num" style="font-weight:600;">¥ 0</td>' +
+      '<td><input type="text" class="y-note" value="' + r.note + '"></td>' +
+      '<td><span class="ico-del" onclick="delYtdRow(this)">删除</span></td>';
+    tb.appendChild(tr);
+  });
+  var kb = document.getElementById('kou-rows');
+  kb.innerHTML = '';
+  data.kou.forEach(function(r, i){
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td class="num">' + (i + 1) + '</td>' +
+      '<td>' + r.name + '</td>' +
+      '<td><input type="number" class="k-amt" value="' + r.amt + '" oninput="ytdCalc()"></td>';
+    kb.appendChild(tr);
+  });
+}
+
+function saveYtdToState(){
+  var key = ck(curContract);
+  if(!YTD_MONTHS[key]) return;
+  YTD_MONTHS[key].rows = ytdRowsData();
+  YTD_MONTHS[key].kou = kouRowsData();
+}
+
+function ytdRowsData(){
+  var out = [];
+  document.querySelectorAll('#ytd-rows tr').forEach(function(tr, i){
+    var qty = parseFloat(tr.querySelector('.y-qty').value) || 0;
+    var price = parseFloat(tr.querySelector('.y-price').value) || 0;
+    out.push({name: tr.querySelector('.y-name').value, unit: tr.querySelector('.y-unit').value || '项', qty: qty, price: price, note: tr.querySelector('.y-note').value, he: Math.round(qty * price)});
+  });
+  return out;
+}
+
+function kouRowsData(){
+  var out = [];
+  document.querySelectorAll('#kou-rows tr').forEach(function(tr){
+    out.push({name: tr.children[1].textContent, amt: parseFloat(tr.querySelector('.k-amt').value) || 0});
+  });
+  return out;
+}
+
+function addYtdRow(){
+  var key = ck(curContract);
+  var data = YTD_MONTHS[key];
+  data.rows.push({name:'', unit:'', qty:0, price:0, note:''});
+  renderYtdPage();
+}
+
+function delYtdRow(btn){
+  var tr = btn.closest('tr');
+  var idx = Array.prototype.indexOf.call(tr.parentElement.children, tr);
+  YTD_MONTHS[ck(curContract)].rows.splice(idx, 1);
+  renderYtdPage();
+}
+
+function ytdCalc(){
+  var rows = ytdRowsData();
+  var chanzhi = 0;
+  document.querySelectorAll('.y-he').forEach(function(td, i){
+    td.textContent = '¥ ' + fmt(rows[i].he);
+    chanzhi += rows[i].he;
+  });
+  var kousum = 0;
+  document.querySelectorAll('.k-amt').forEach(function(inp){ kousum += parseFloat(inp.value) || 0; });
+  var total = chanzhi - kousum;
+  document.getElementById('ytd-chanzhi').textContent = '¥ ' + fmt(chanzhi);
+  document.getElementById('ytd-kousum').textContent = '¥ ' + fmt(kousum);
+  document.getElementById('ytd-total').textContent = '¥ ' + fmt(total);
+  document.getElementById('ytd-upper').textContent = rmbUpper(total);
+  document.getElementById('ytd-upper2').textContent = rmbUpper(total);
+  saveYtdToState();
+}
+
+document.addEventListener('input', function(e){
+  if(e.target.closest('#ytd-rows') || e.target.closest('#kou-rows')) saveYtdToState();
+});
+
+function monthNav(d){
+  currentMonth += d;
+  if(currentMonth < 1) currentMonth = 1;
+  if(currentMonth > 12) currentMonth = 12;
+  renderYtdPage();
+}
+
+function zjMonthNav(d){
+  currentMonth += d;
+  if(currentMonth < 1) currentMonth = 1;
+  if(currentMonth > 12) currentMonth = 12;
+  renderZjPage();
+}
+
+function zjData(contractKey, k){
+  var data = YTD_MONTHS[contractKey + '|' + k];
+  if(!data) return null;
+  var chanzhi = 0;
+  data.rows.forEach(function(r){
+    var he = r.he || Math.round((r.qty || 0) * (r.price || 0));
+    chanzhi += he;
+  });
+  var kousum = data.kou.reduce(function(a, r){ return a + (r.amt || 0); }, 0);
+  var b = BANZU[contractKey];
+  var rate = (b.rate || 0) / 100;
+  var yingfu = Math.round(chanzhi * rate);
+  return {chanzhi: chanzhi, kousum: kousum, rate: b.rate || 0, yingfu: yingfu, yingshou: yingfu - kousum};
+}
+
+function zjMonth(key){
+  if(!ZJ_MONTHS[key]) ZJ_MONTHS[key] = {plan:{}, memo:{}};
+  return ZJ_MONTHS[key];
+}
+
+function renderZjPage(){
+  var k = curKey();
+  document.getElementById('zj-mm-label').textContent = '2026年' + MONTH_NAMES[currentMonth - 1];
+  renderStrip('zj-strip', function(mk){
+    for(var i = 0; i < CONTRACTS.length; i++){
+      if(YTD_MONTHS[CONTRACTS[i].key + '|' + mk]) return true;
+    }
+    return false;
+  });
+  var tb = document.getElementById('zj-body');
+  tb.innerHTML = '';
+  var zjm = zjMonth(k);
+  var grand = {chanzhi:0, yingfu:0, kousum:0, yingshou:0, paid:0, unpaid:0, plan:0};
+  TYPE_ORDER.forEach(function(type){
+    var list = CONTRACTS.filter(function(c){ return BANZU[c.key].type === type; });
+    var sec = {chanzhi:0, yingfu:0, kousum:0, yingshou:0, paid:0, unpaid:0, plan:0};
+    var secRow = document.createElement('tr');
+    secRow.innerHTML = '<td colspan="2" style="background:#f9fafb;font-weight:700;">' + TYPE_SECTION[type] + '</td>' +
+      '<td class="num s-c" style="background:#f9fafb;"></td><td class="num s-r" style="background:#f9fafb;"></td><td class="num s-y" style="background:#f9fafb;"></td>' +
+      '<td class="num s-k" style="background:#f9fafb;"></td><td class="num s-a" style="background:#f9fafb;"></td><td class="num s-p" style="background:#f9fafb;"></td>' +
+      '<td class="num s-u" style="background:#f9fafb;"></td><td class="num s-pl" style="background:#f9fafb;"></td><td style="background:#f9fafb;"></td><td style="background:#f9fafb;"></td>';
+    tb.appendChild(secRow);
+    var idx = 0;
+    list.forEach(function(c){
+      var z = zjData(c.key, k);
+      idx++;
+      var row = document.createElement('tr');
+      var paid = ZJPAID[c.key];
+      var plan = zjm.plan[c.key];
+      var memo = zjm.memo[c.key] || '';
+      var unpaid = (z && paid !== null && paid !== '' && !isNaN(paid)) ? z.yingshou - paid : null;
+      var gen = fukuanData[c.key + '|' + k];
+      row.innerHTML =
+        '<td class="num">' + idx + '</td>' +
+        '<td style="font-weight:600;">' + c.name + '</td>' +
+        '<td class="num z-c">' + (z ? '¥ ' + fmt(z.chanzhi) : '—') + '</td>' +
+        '<td class="num z-r">' + (z ? z.rate + '%' : '—') + '</td>' +
+        '<td class="num z-y">' + (z ? '¥ ' + fmt(z.yingfu) : '—') + '</td>' +
+        '<td class="num z-k">' + (z ? '¥ ' + fmt(z.kousum) : '—') + '</td>' +
+        '<td class="num z-a">' + (z ? '¥ ' + fmt(z.yingshou) : '—') + '</td>' +
+        '<td class="z-p"><input type="number" class="zj-paid" value="' + (paid === null ? '' : paid) + '" placeholder="手动填写" oninput="saveZj(this)"></td>' +
+        '<td class="num z-u">' + (unpaid === null ? '—' : '¥ ' + fmt(unpaid)) + '</td>' +
+        '<td class="z-pl"><input type="number" class="zj-plan" value="' + (plan === undefined || plan === null ? '' : plan) + '" placeholder="手动填写" oninput="saveZj(this)"></td>' +
+        '<td class="z-m"><input type="text" class="zj-memo" value="' + memo + '" placeholder="备注" oninput="saveZj(this)"></td>' +
+        '<td><span class="op-v zj-act">' + (gen ? '查看' : '生成付款申请单') + '</span></td>';
+      row.querySelector('.zj-act').onclick = function(){ genFk(c.key); };
+      row.querySelector('.zj-paid').dataset.key = c.key;
+      row.querySelector('.zj-plan').dataset.key = c.key;
+      row.querySelector('.zj-memo').dataset.key = c.key;
+      tb.appendChild(row);
+      if(z){
+        sec.chanzhi += z.chanzhi; sec.yingfu += z.yingfu; sec.kousum += z.kousum; sec.yingshou += z.yingshou;
+      }
+      if(paid !== null && !isNaN(paid)){ sec.paid += paid; }
+      if(unpaid !== null){ sec.unpaid += unpaid; }
+      if(plan){ sec.plan += plan; }
+    });
+    secRow.querySelector('.s-c').textContent = sec.chanzhi ? '¥ ' + fmt(sec.chanzhi) : '';
+    secRow.querySelector('.s-r').textContent = '';
+    secRow.querySelector('.s-y').textContent = sec.yingfu ? '¥ ' + fmt(sec.yingfu) : '';
+    secRow.querySelector('.s-k').textContent = sec.kousum ? '¥ ' + fmt(sec.kousum) : '';
+    secRow.querySelector('.s-a').textContent = sec.yingshou ? '¥ ' + fmt(sec.yingshou) : '';
+    secRow.querySelector('.s-p').textContent = sec.paid ? '¥ ' + fmt(sec.paid) : '';
+    secRow.querySelector('.s-u').textContent = sec.unpaid ? '¥ ' + fmt(sec.unpaid) : '';
+    secRow.querySelector('.s-pl').textContent = sec.plan ? '¥ ' + fmt(sec.plan) : '';
+    grand.chanzhi += sec.chanzhi; grand.yingfu += sec.yingfu; grand.kousum += sec.kousum; grand.yingshou += sec.yingshou;
+    grand.paid += sec.paid; grand.unpaid += sec.unpaid; grand.plan += sec.plan;
+  });
+  var g = document.createElement('tr');
+  g.className = 'total-row';
+  g.innerHTML = '<td colspan="2">全部合计</td>' +
+    '<td class="num">¥ ' + fmt(grand.chanzhi) + '</td><td></td>' +
+    '<td class="num">¥ ' + fmt(grand.yingfu) + '</td>' +
+    '<td class="num">¥ ' + fmt(grand.kousum) + '</td>' +
+    '<td class="num">¥ ' + fmt(grand.yingshou) + '</td>' +
+    '<td class="num">¥ ' + fmt(grand.paid) + '</td>' +
+    '<td class="num">¥ ' + fmt(grand.unpaid) + '</td>' +
+    '<td class="num">¥ ' + fmt(grand.plan) + '</td><td></td><td></td>';
+  tb.appendChild(g);
+}
+
+function saveZj(inp){
+  var k = curKey();
+  var zjm = zjMonth(k);
+  var ck2 = inp.dataset.key;
+  if(inp.classList.contains('zj-paid')){
+    ZJPAID[ck2] = inp.value === '' ? null : parseFloat(inp.value);
+  } else if(inp.classList.contains('zj-plan')){
+    zjm.plan[ck2] = inp.value === '' ? null : parseFloat(inp.value);
+  } else {
+    zjm.memo[ck2] = inp.value;
+  }
+  var row = inp.closest('tr');
+  var z = zjData(ck2, k);
+  var paid = ZJPAID[ck2];
+  var cell = row.querySelector('.z-u');
+  if(z && paid !== null && !isNaN(paid)){
+    cell.textContent = '¥ ' + fmt(z.yingshou - paid);
+  } else {
+    cell.textContent = '—';
+  }
+  checkAutoGen();
+}
+
+function zjContractKeys(k){
+  var keys = [];
+  Object.keys(YTD_MONTHS).forEach(function(kk){
+    if(kk.indexOf('|' + k) > -1){
+      var ck2 = kk.split('|')[0];
+      if(keys.indexOf(ck2) < 0) keys.push(ck2);
+    }
+  });
+  return keys;
+}
+
+function checkAutoGen(){
+  var k = curKey();
+  var keys = zjContractKeys(k);
+  if(!keys.length) return;
+  var zjm = zjMonth(k);
+  var all = true;
+  keys.forEach(function(ck2){
+    if(fukuanData[ck2 + '|' + k]) return;
+    var paid = ZJPAID[ck2];
+    var plan = zjm.plan[ck2];
+    if(paid === null || isNaN(paid) || plan === undefined || plan === null || isNaN(plan)) all = false;
+  });
+  if(!all) return;
+  keys.forEach(function(ck2){
+    if(!fukuanData[ck2 + '|' + k]){
+      fukuanData[ck2 + '|' + k] = zjm.plan[ck2];
+    }
+  });
+  toast('本月全部合同的「已付金额」「计划付款」已填写完毕,付款申请单已自动生成(完全锁定)');
+  refreshZjActs();
+  renderFukuanPage();
+}
+
+function refreshZjActs(){
+  var k = curKey();
+  var rows = document.querySelectorAll('#zj-body tr');
+  rows.forEach(function(tr){
+    var inp = tr.querySelector('.zj-paid');
+    if(!inp) return;
+    var span = tr.querySelector('.zj-act');
+    if(!span) return;
+    span.textContent = fukuanData[inp.dataset.key + '|' + k] ? '查看' : '生成付款申请单';
+  });
+}
+
+function genFk(contractKey){
+  var k = curKey();
+  if(fukuanData[contractKey + '|' + k]){ goFk(contractKey); return; }
+  toast('尚未生成:请在资金计划中将本月全部合同的「已付金额」「计划付款」填写完毕后自动生成');
+}
+
+function goFk(contractKey){
+  curContract = contractKey;
+  showPage('fukuan');
+}
+
+function renderFukuanPage(){
+  var b = BANZU[curContract];
+  var k = curKey();
+  document.getElementById('fk-contract').textContent = b.project + ' · ' + b.content;
+  document.getElementById('fk-month').textContent = '2026年' + MONTH_NAMES[currentMonth - 1];
+  syncDocInfo();
+  var gen = fukuanData[curContract + '|' + k];
+  document.getElementById('fk-warn').style.display = gen ? 'none' : '';
+  var z = zjData(curContract, k);
+  var latest = b.jindu.length ? b.jindu[b.jindu.length - 1] : null;
+  document.getElementById('fk-jindu').value = latest ? latest.t + ': ' + latest.d : '';
+  document.getElementById('fk-times').textContent = '本次申请为该合同第 ' + (b.jindu.length || 1) + ' 次付款';
+  var tb = document.getElementById('fk-rows');
+  tb.innerHTML = '';
+  if(z){
+    document.getElementById('fk-chanzhi').value = fmt2(z.chanzhi);
+    document.getElementById('fk-shenqing').value = gen ? fmt2(gen) : '—';
+    var totals = [0, 0, 0, 0, 0, 0];
+    YTD_MONTHS[curContract + '|' + k].rows.forEach(function(r){
+      var he = r.he || Math.round((r.qty || 0) * (r.price || 0));
+      if(!he) return;
+      var g = Math.round(he * ((b.rate || 0) / 100));
+      var h = (ZJPAID[curContract] !== null && !isNaN(ZJPAID[curContract])) ? ZJPAID[curContract] : 0;
+      var kk = z.kousum;
+      var j = g - h - kk;
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + (r.name || '未命名') + '</td><td>' + r.unit + '</td><td class="num">' + fmt(r.qty) + '</td><td class="num">' + fmt(r.price) + '</td>' +
+        '<td class="num">' + fmt(he) + '</td><td class="num">' + fmt(he) + '</td><td class="num">' + fmt(g) + '</td>' +
+        '<td class="num">' + fmt(h) + '</td><td class="num">' + fmt(kk) + '</td><td class="num">' + fmt(j) + '</td>';
+      tb.appendChild(tr);
+      totals[0] += he; totals[1] += he; totals[2] += g; totals[3] += h; totals[4] += kk; totals[5] += j;
+    });
+    ['fk-total1','fk-total2','fk-total3','fk-total4','fk-total5','fk-total6'].forEach(function(id, i){
+      document.getElementById(id).textContent = '¥ ' + fmt(totals[i]);
+    });
+    var amt = gen || 0;
+    document.getElementById('fk-calc').textContent =
+      '应付工程款计算公式:\n累计完成产值' + fmt2(z.chanzhi) + '元;按照约定,付至已完成工程款的' + (b.rate || 0) + '%,已支付工程款' + fmt2((ZJPAID[curContract] !== null && !isNaN(ZJPAID[curContract])) ? ZJPAID[curContract] : 0) + '元,本次申请支付工程款大写' + rmbUpper(amt) + '(小写¥' + fmt2(amt) + '元)。';
+  } else {
+    document.getElementById('fk-chanzhi').value = '';
+    document.getElementById('fk-shenqing').value = '';
+    tb.innerHTML = '<tr><td colspan="10" style="text-align:center;color:var(--text2);">该月份无预提单数据</td></tr>';
+    document.getElementById('fk-calc').textContent = '';
+  }
+}
+
+function renderJsPage(){
+  var b = BANZU[curContract];
+  var k = curKey();
+  document.getElementById('js-contract').textContent = b.project + ' · ' + b.content;
+  document.getElementById('js-time').value = '2026年' + MONTH_NAMES[currentMonth - 1];
+  syncDocInfo();
+  var data = YTD_MONTHS[curContract + '|' + k];
+  var paid = (ZJPAID[curContract] !== null && !isNaN(ZJPAID[curContract])) ? ZJPAID[curContract] : 0;
+  var total = 0;
+  if(!data){
+    document.getElementById('js-rows').innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text2);">该月份无预提单数据</td></tr>';
+    document.getElementById('js-kou').innerHTML = '';
+  } else {
+    var tb = document.getElementById('js-rows');
+    tb.innerHTML = '';
+    data.rows.forEach(function(r, i){
+      var he = r.he || Math.round((r.qty || 0) * (r.price || 0));
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="num">' + (i + 1) + '</td><td>' + (r.name || '') + '</td><td>' + (r.unit || '') + '</td><td class="num">' + (r.qty ? fmt(r.qty) : '') + '</td><td class="num">' + (r.price ? fmt(r.price) : '') + '</td><td class="num">' + (he ? '¥ ' + fmt(he) : '') + '</td><td></td>';
+      tb.appendChild(tr);
+    });
+    var kb = document.getElementById('js-kou');
+    kb.innerHTML = '';
+    data.kou.forEach(function(r, i){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="num">' + (i + 1) + '</td><td>' + r.name + '</td><td class="num">' + (r.amt ? '¥ ' + fmt(r.amt) : '') + '</td>';
+      kb.appendChild(tr);
+    });
+    var chanzhi = 0, kousum = 0;
+    data.rows.forEach(function(r){
+      chanzhi += r.he || Math.round((r.qty || 0) * (r.price || 0));
+    });
+    data.kou.forEach(function(r){ kousum += r.amt || 0; });
+    total = chanzhi - kousum;
+    document.getElementById('js-chanzhi').textContent = '¥ ' + fmt(chanzhi);
+    document.getElementById('js-kousum').textContent = '¥ ' + fmt(kousum);
+  }
+  document.getElementById('js-total').textContent = '¥ ' + fmt(total);
+  document.getElementById('js-upper').textContent = rmbUpper(total);
+  document.getElementById('js-c1').textContent = '¥ ' + fmt(total);
+  document.getElementById('js-c2').textContent = '¥ ' + fmt(paid);
+  document.getElementById('js-c3').textContent = '¥ ' + fmt(total - paid);
+}
+
+function refreshDetail(){
+  var b = BANZU[curContract];
+  var c = CONTRACTS.find(function(x){ return x.key === curContract; });
+  document.getElementById('d-name').textContent = c.name;
+  var badge = document.getElementById('d-sign');
+  badge.className = 'badge ' + SIGN_STATUS[c.sign][1] + ' sign-badge';
+  badge.innerHTML = '<span class="dot"></span>' + SIGN_STATUS[c.sign][0];
+  renderBanzu();
+  var k = curKey();
+  var data = YTD_MONTHS[curContract + '|' + k];
+  var ytdBox = document.getElementById('sum-ytd');
+  if(data){
+    var z = zjData(curContract, k);
+    ytdBox.innerHTML =
+      '<div class="kv">' + MONTH_NAMES[currentMonth - 1] + '月 预提单<b>已自动保存</b></div>' +
+      '<div class="kv">本期合计<b class="big">¥ ' + fmt(z.yingshou) + '</b></div>' +
+      '<div class="kv">应扣项目<b class="num">¥ ' + fmt(z.kousum) + '</b></div>' +
+      '<span style="margin-left:auto;"><button class="btn primary" onclick="showPage(\'ytd\')">进入编辑 →</button></span>';
+  } else {
+    ytdBox.innerHTML = '<div class="kv">' + MONTH_NAMES[currentMonth - 1] + '月 预提单<b>未创建</b></div>' +
+      '<span style="margin-left:auto;"><button class="btn primary" onclick="showPage(\'ytd\')">去新建 →</button></span>';
+  }
+  var fkBox = document.getElementById('sum-fk');
+  var gen = fukuanData[curContract + '|' + k];
+  fkBox.innerHTML =
+    '<div class="kv">' + MONTH_NAMES[currentMonth - 1] + '月 付款申请单<b>' + (gen ? '已生成(完全锁定)' : '未生成') + '</b></div>' +
+    (gen ? '<div class="kv">本次申请付款金额<b class="big">¥ ' + fmt2(gen) + '</b></div>' : '<div class="kv">流程<b>预提单 → 资金计划 → 付款申请单</b></div>') +
+    '<span style="margin-left:auto;"><button class="btn primary" onclick="showPage(\'fukuan\')">进入查看 →</button></span>';
+  var jsBox = document.getElementById('sum-js');
+  var total = data ? zjData(curContract, k).yingshou : 0;
+  var paid = (ZJPAID[curContract] !== null && !isNaN(ZJPAID[curContract])) ? ZJPAID[curContract] : 0;
+  jsBox.innerHTML =
+    '<div class="kv">' + MONTH_NAMES[currentMonth - 1] + '月 结算单<b>' + (data ? '可编制' : '未生成') + '</b></div>' +
+    '<div class="kv">本期结算<b class="big">¥ ' + fmt(total) + '</b></div>' +
+    '<div class="kv">累计已付<b class="num">¥ ' + fmt(paid) + '</b></div>' +
+    '<span style="margin-left:auto;"><button class="btn primary" onclick="showPage(\'jiesuan\')">进入编辑 →</button></span>';
+}
+
+renderContracts();
+renderYtdPage();
+renderZjPage();
+renderFukuanPage();
+renderJsPage();
+</script>
+</body>
+</html>
